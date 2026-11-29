@@ -1,0 +1,49 @@
+# CodeRabbit: revisión en español y puerta de tests.
+# El check "Tests y tipos" solo pasa si GitHub Actions (job calidad) está en verde.
+language: es
+
+reviews:
+  profile: assertive
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+
+  path_instructions:
+    - path: 'src/**'
+      instructions: >-
+        Este proyecto exige tests. Cualquier cambio de comportamiento en src/
+        debe venir con un test en tests/ que falle sin el cambio. Si toca textos
+        visibles, actualiza TODOS los diccionarios de src/i18n (es.ts, en.ts,
+        zh-CN.ts, fr.ts, de.ts, it.ts, pt.ts, ru.ts, ja.ts, ko.ts, ar.ts,
+        hi.ts): el test de claves falla si falta una traducción. No apruebes un
+        cambio de interfaz sin su test.
+
+    - path: 'src/i18n/**'
+      instructions: >-
+        Todas las lenguas deben tener exactamente las claves de es.ts y
+        conservar los marcadores {x}. No traduzcas los marcadores. Si añades una
+        lengua, añádela también a IDIOMAS y a DICCIONARIOS en src/i18n/index.ts.
+
+    - path: 'electron/**'
+      instructions: >-
+        Los cambios de parseo de netstat/tasklist/docker, de ajustes o de riesgo
+        deben ir con tests en tests/. No añadas dependencias al proceso
+        principal sin justificarlo. Cuidado con los comandos que se lanzan en
+        Windows: nada de shell, argumentos separados.
+
+    - path: 'tests/**'
+      instructions: >-
+        Los tests deben probar comportamiento observable, no detalles internos.
+        Un test que no puede fallar no vale. No borres ni relajes umbrales de
+        cobertura para que un PR pase.
+
+  pre_merge_checks:
+    custom_checks:
+      - name: 'Tests y tipos'
+        mode: 'error'
+        instructions: >-
+          El PR solo puede fusionarse si `pnpm typecheck`, `pnpm test:coverage`
+          y `pnpm build` terminan en verde en GitHub Actions (job "calidad").
+          Si el PR cambia comportamiento y no añade o actualiza un test, este
+          check debe fallar.

@@ -1,0 +1,40 @@
+appId: com.artem.portero
+productName: Portero
+copyright: Copyright © 2026 Artem
+
+directories:
+  output: release
+  buildResources: build
+
+# Sin asar: la app lee dist/, build/vigilante.exe y build/icono.png con rutas
+# normales. Empaquetarla en asar obligaria a desempaquetar medio proyecto.
+asar: false
+compression: maximum
+
+files:
+  - dist/**/*
+  - electron/**/*
+  - build/icono.png
+  - build/icono.ico
+  - build/vigilante.exe
+  - package.json
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: Portero-${version}-setup.${ext}
+  signAndEditExecutable: true
+  signtoolOptions:
+    signingHashAlgorithms: [sha256]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Portero
+  uninstallDisplayName: Portero
+  deleteAppDataOnUninstall: false
+  runAfterFinish: false

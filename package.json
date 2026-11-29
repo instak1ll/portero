@@ -1,0 +1,48 @@
+{
+  "name": "portero",
+  "productName": "Portero",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monitor de puertos para Windows, con widget desplegable anclado a la barra de tareas",
+  "author": "Artem",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "node tools/arrancar.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:vivo": "node tools/vivo.mjs",
+    "verificar": "node tools/verificar.mjs",
+    "vivo": "node tools/vivo.mjs",
+    "ci": "pnpm typecheck && pnpm test:coverage && pnpm build",
+    "quality": "pnpm typecheck && pnpm test:coverage && pnpm build"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "electron": "45.2.2",
+    "electron-builder": "^26.18.0",
+    "jsdom": "^31.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron"
+    ]
+  }
+}

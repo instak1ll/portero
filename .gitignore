@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+docs/pruebas/
+*.log
+*.pfx
+*.p12
+
+_datos_prueba*/
+_instalado/
+unpacked-std*.txt
