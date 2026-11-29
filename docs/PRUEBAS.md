@@ -103,3 +103,8 @@ Capturas en `docs\pruebas`:
 `node D:\Agentes\tools\portero.mjs` se pasó sobre la captura principal y sobre el
 icono, y los dos dicen PASA con su sha256 en `docs\PORTERO-app.md` y
 `docs\PORTERO-icono.md`. Lo ejecuté yo, no un A13 independiente.
+
+## Prueba del portero de CI
+
+Este PR existe solo para comprobar que el CI y CodeRabbit actuan. No fusionar.
+
