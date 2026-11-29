@@ -9,3 +9,5 @@ docs/pruebas/
 _datos_prueba*/
 _instalado/
 unpacked-std*.txt
+
+coverage/
