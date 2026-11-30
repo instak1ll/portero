@@ -258,6 +258,15 @@ export async function ejecutarCapturas({ carpeta, obtenerVentanas, mostrarPanel,
       if (!barraLocalOk) informe.fallos.push('no se capturo la barra en local')
     }
 
+    // Los puertos en uso se leen de la propia app, no de una lista fija: en un
+    // equipo sin servidores de prueba esa lista cambiaria y la prueba mentiria.
+    const ocupadoDatos = await evaluar(ventanaApp, `(() => {
+      document.querySelector('[data-filtro="ocupado"]')?.click()
+      return true
+    })()`)
+    await esperar(500)
+    const enUso = await evaluar(ventanaApp, `[...document.querySelectorAll('[data-prueba="fila"]')].map((f) => Number(f.getAttribute('data-puerto')))`)
+
     const freePulsado = await evaluar(ventanaApp, `(() => {
       const tab = document.querySelector('[data-filtro="libre"]')
       if (!tab) return false
@@ -269,11 +278,11 @@ export async function ejecutarCapturas({ carpeta, obtenerVentanas, mostrarPanel,
       const filas = [...document.querySelectorAll('[data-prueba="fila"]')]
       return { filas: filas.length, puertos: filas.map((f) => Number(f.getAttribute('data-puerto'))) }
     })()`)
-    informe.pasos.push({ paso: 'filtro-free', pulsado: freePulsado, ...freeDatos })
+    informe.pasos.push({ paso: 'filtro-free', pulsado: freePulsado, enUso, ...freeDatos })
+    if (!ocupadoDatos || !Array.isArray(enUso)) informe.fallos.push('no se pudo leer el filtro en uso')
     if (!freePulsado) informe.fallos.push('no se encontro el filtro free')
     if (!freeDatos || freeDatos.filas === 0) informe.fallos.push('el filtro free salio vacio')
-    if (freeDatos && !freeDatos.puertos.includes(4200)) informe.fallos.push('el 4200 no salio en free')
-    const ocupadosEnFree = (freeDatos?.puertos ?? []).filter((puerto) => [3000, 5173, 8080, 5432].includes(puerto))
+    const ocupadosEnFree = (freeDatos?.puertos ?? []).filter((puerto) => (enUso ?? []).includes(puerto))
     if (ocupadosEnFree.length > 0) informe.fallos.push(`un puerto en uso salio en free: ${ocupadosEnFree.join(', ')}`)
     await capturar(ventanaApp, '14-free')
 

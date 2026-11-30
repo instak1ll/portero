@@ -6,12 +6,15 @@ import path from 'node:path'
 import os from 'node:os'
 
 const raiz = path.resolve(import.meta.dirname, '..')
-const electron = path.join(raiz, 'node_modules', 'electron', 'dist', 'electron.exe')
+// Por defecto se prueba Electron en crudo. Con PORTERO_EXE se prueba el binario
+// empaquetado (release\win-unpacked\Portero.exe) o el instalado.
+const empaquetado = process.env.PORTERO_EXE ? path.resolve(process.env.PORTERO_EXE) : null
+const electron = empaquetado ?? path.join(raiz, 'node_modules', 'electron', 'dist', 'electron.exe')
 const capturas = path.join(raiz, 'docs', 'screenshots')
 const datos = path.join(os.tmpdir(), 'portero-prueba-datos')
 
 if (!fs.existsSync(electron)) {
-  console.error('Electron binary not found. Run pnpm install first.')
+  console.error(`No existe el ejecutable: ${electron}`)
   process.exit(1)
 }
 
@@ -52,8 +55,8 @@ const entorno = { ...process.env }
 delete entorno.ELECTRON_RUN_AS_NODE
 delete entorno.ELECTRON_NO_ATTACH_CONSOLE
 
-const hijo = spawn(electron, [raiz], {
-  cwd: raiz,
+const hijo = spawn(electron, empaquetado ? [] : [raiz], {
+  cwd: empaquetado ? path.dirname(electron) : raiz,
   env: {
     ...entorno,
     PORTERO_DATOS: datos,
