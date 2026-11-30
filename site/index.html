@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portero — every port, and who holds it</title>
+  <meta name="description" content="Portero is a quiet port monitor for Windows: every open port, the process behind it, how far it reaches, and a taskbar widget. 12 languages, no account, no telemetry." />
+  <meta property="og:title" content="Portero — every port, and who holds it" />
+  <meta property="og:description" content="A quiet port monitor for Windows with a taskbar widget, a risk advisor, Docker container names and 12 languages." />
+  <meta property="og:image" content="assets/app.png" />
+  <meta name="theme-color" content="#08090c" />
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <img src="assets/icon.png" alt="" width="28" height="28" />
+      <span>Portero</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#ports">Ports</a>
+      <a href="#download">Download</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="ghost small" href="https://github.com/instak1ll/portero">GitHub</a>
+      <a class="button small" href="#download">Download</a>
+      <button class="icon-button" id="theme" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Port monitor for Windows</p>
+        <h1>Every port,<br />and who holds it.</h1>
+        <p class="lede">
+          Portero shows every port on your PC, the process behind it, how far it reaches,
+          and lets you close it in two clicks. A quiet taskbar widget, 12 languages,
+          no account, no telemetry.
+        </p>
+        <div class="cta">
+          <a class="button" href="https://github.com/instak1ll/portero/releases/download/v1.0.0/Portero-1.0.0-setup.exe">
+            Download for Windows
+          </a>
+          <a class="ghost" href="https://github.com/instak1ll/portero">View on GitHub</a>
+        </div>
+        <p class="meta">v1.0.0 · Windows 10/11 x64 · MIT · 122 MB installer</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="port-card" aria-hidden="true">
+          <div class="port-head">
+            <span>Ports</span>
+            <span class="live"><i></i>2 in use</span>
+          </div>
+          <div class="fake-search">Search port, process, service or container <kbd>Ctrl K</kbd></div>
+          <ul class="fake-list">
+            <li><i class="dot free"></i><b>3000</b><span>Node / Next</span><em>Free</em></li>
+            <li><i class="dot busy"></i><b>5173</b><span>Vite</span><em>In use</em></li>
+            <li><i class="dot busy"></i><b>5432</b><span>PostgreSQL</span><em>In use</em></li>
+            <li><i class="dot free"></i><b>6379</b><span>Redis</span><em>Free</em></li>
+            <li><i class="dot system"></i><b>445</b><span>SMB</span><em>System</em></li>
+            <li><i class="dot free"></i><b>8080</b><span>HTTP alt</span><em>Free</em></li>
+            <li><i class="dot free"></i><b>27017</b><span>MongoDB</span><em>Free</em></li>
+          </ul>
+        </div>
+        <img class="hero-shot" src="assets/app.png" alt="Portero on Windows in the dark theme: ports, processes, reach and status" />
+        <p class="caption">The real app, on Windows.</p>
+      </div>
+    </section>
+
+    <section class="statuses" aria-label="Port states">
+      <article>
+        <span class="dot free"></span>
+        <h2>Free</h2>
+        <p>The ports you watch that have nothing listening. Pin your dev ports and see at a glance that the server did not start.</p>
+      </article>
+      <article>
+        <span class="dot busy"></span>
+        <h2>In use</h2>
+        <p>A process holds the port. Portero shows its name and PID, and you can stop it in two clicks.</p>
+      </article>
+      <article>
+        <span class="dot system"></span>
+        <h2>System</h2>
+        <p>The operating system owns it. Portero marks it and leaves it alone, so you never stop something important.</p>
+      </article>
+    </section>
+
+    <section id="features" class="features">
+      <div class="section-head">
+        <p class="eyebrow">Features</p>
+        <h2>Small app. Sharp answers.</h2>
+        <p class="section-lede">Built with Electron, React and TypeScript. It reads the port table straight from Windows, locally.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 22v-5"/><path d="M9 8V2M15 8V2"/><path d="M18 8H6v5a6 6 0 0 0 12 0V8Z"/></svg></span>
+          <h3>A widget in the taskbar</h3>
+          <p>Portero lives in the Windows taskbar as a small pill. Click it and the list unfolds above the bar, with the process and PID behind every port.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+          <h3>Why is this port open?</h3>
+          <p>Every row explains the likely service, how far it reaches (this machine, local network, all interfaces) and what to do about it. Risk is never colour alone.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-3l-3.8-5a2 2 0 0 1 3.2-2.4L8 14"/></svg></span>
+          <h3>Free movement</h3>
+          <p>Right-click the widget and choose Free movement. A native helper detaches it from the taskbar, so you can drag it anywhere and anchor it again later.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+          <h3>12 languages</h3>
+          <p>English, Spanish, Simplified Chinese, French, German, Italian, Portuguese, Russian, Japanese, Korean, Arabic and Hindi. Detects Windows and can be changed in Settings.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></span>
+          <h3>Docker container names</h3>
+          <p>Published ports show the container name and image instead of <code>com.docker.backend</code>, so you know which service holds 5432.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></svg></span>
+          <h3>Local filter, on by default</h3>
+          <p>Portero opens on your dev servers: it hides the Windows services, the background apps and the network-exposed ports, so you only see what is bound to this machine, like ComfyUI, Vite or your API. Switch to All, In use, Free or System in one click and it remembers.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Nothing leaves your PC</h3>
+          <p>No account, no analytics, no telemetry. Portero reads your port table locally and stores its settings in <code>%APPDATA%\Portero</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screens" class="shots">
+      <div class="section-head">
+        <p class="eyebrow">Screenshots</p>
+        <h2>See it before you install it.</h2>
+        <p class="section-lede">The real app, captured on Windows. No mockups.</p>
+      </div>
+      <div class="shot-pair">
+        <figure><img src="assets/app.png" alt="Portero dark theme" loading="lazy" /><figcaption>Dark theme</figcaption></figure>
+        <figure><img src="assets/light.png" alt="Portero light theme" loading="lazy" /><figcaption>Light theme</figcaption></figure>
+      </div>
+      <div class="shot-trio">
+        <figure><img src="assets/detail.png" alt="Why is this port open panel" loading="lazy" /><figcaption>Why is it open?</figcaption></figure>
+        <figure class="tall"><img src="assets/widget.png" alt="Taskbar widget panel" loading="lazy" /><figcaption>The widget, unfolded</figcaption></figure>
+        <figure><img src="assets/chinese.png" alt="Settings in Simplified Chinese" loading="lazy" /><figcaption>12 languages</figcaption></figure>
+      </div>
+      <figure class="taskbar">
+        <img src="assets/taskbar.png" alt="The Portero widget in the Windows taskbar" loading="lazy" />
+        <figcaption>The widget, as it sits in the Windows taskbar.</figcaption>
+      </figure>
+
+      <div class="shot-pair">
+        <figure>
+          <img src="assets/local.png" alt="Local filter: only the dev servers bound to this machine" loading="lazy" />
+          <figcaption>Local: only the dev servers bound to this machine.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/widget-local.png" alt="The same Local filter in the taskbar widget" loading="lazy" />
+          <figcaption>The same filter in the widget.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="taskbar">
+        <img src="assets/free.png" alt="Free: the watched ports that are not listening" loading="lazy" />
+        <figcaption>Free: the watched ports that are not listening.</figcaption>
+      </figure>
+
+      <figure class="taskbar">
+        <img src="assets/pinned.png" alt="Pinned only: your pinned ports with the status filters applied to them" loading="lazy" />
+        <figcaption>Pinned only: your ports, with the status filters applied to them.</figcaption>
+      </figure>
+    </section>
+
+    <section id="ports" class="ports">
+      <div class="section-head">
+        <p class="eyebrow">Watched by default</p>
+        <h2>Watches the ports you actually use.</h2>
+        <p class="section-lede">These are checked from the moment it opens. Add or remove any of them in Settings.</p>
+      </div>
+      <ul class="port-grid">
+        <li><b>80, 443</b><span>HTTP, HTTPS</span></li>
+        <li><b>3000–3001</b><span>React, Next.js</span></li>
+        <li><b>3306</b><span>MySQL</span></li>
+        <li><b>4200</b><span>Angular</span></li>
+        <li><b>5000</b><span>Flask</span></li>
+        <li><b>5173</b><span>Vite</span></li>
+        <li><b>5432</b><span>PostgreSQL</span></li>
+        <li><b>6379</b><span>Redis</span></li>
+        <li><b>8000</b><span>Django</span></li>
+        <li><b>8080</b><span>HTTP alternative</span></li>
+        <li><b>9000</b><span>PHP-FPM</span></li>
+        <li><b>27017</b><span>MongoDB</span></li>
+      </ul>
+    </section>
+
+    <section id="download" class="download">
+      <div class="download-card">
+        <div>
+          <p class="eyebrow">Download</p>
+          <h2>Download Portero.</h2>
+          <p class="section-lede">Version 1.0.0, released 29 November 2026. Free and open source under the MIT licence.</p>
+        </div>
+        <div class="download-actions">
+          <a class="button" href="https://github.com/instak1ll/portero/releases/download/v1.0.0/Portero-1.0.0-setup.exe">
+            Windows installer · 122 MB
+          </a>
+          <a class="ghost" href="https://github.com/instak1ll/portero/releases/download/v1.0.0/SHA256SUMS.txt">SHA-256</a>
+        </div>
+        <p class="note">
+          The build is signed with a local development certificate, so Windows SmartScreen may warn.
+          Choose <strong>More info</strong>, then <strong>Run anyway</strong>. A Microsoft Store listing is in
+          preparation and will remove that warning because the Store signs the package.
+        </p>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>Does it need administrator rights?</summary>
+        <p>No to see every port. To close a process owned by another user or a service, Windows requires elevation. Portero detects that and offers to restart as administrator.</p>
+      </details>
+      <details>
+        <summary>Does it send anything to the internet?</summary>
+        <p>No. There is no account, analytics or telemetry. It reads the local port table with <code>netstat</code>, <code>tasklist</code> and <code>docker ps</code>.</p>
+      </details>
+      <details>
+        <summary>Does it work with Docker?</summary>
+        <p>Yes. Published ports show the container name and image. Docker is queried every five seconds and never blocks the port scan if it is not installed.</p>
+      </details>
+      <details>
+        <summary>Why two clicks to stop a process?</summary>
+        <p>The second click is the one that ends it. The same button changes to “Click again”. System ports never get the option.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">
+      <img src="assets/icon.png" alt="" width="24" height="24" />
+      <span>Portero</span>
+    </div>
+    <p>An open-source port monitor for Windows. Built with Electron, React and TypeScript.</p>
+    <nav>
+      <a href="https://github.com/instak1ll/portero">GitHub</a>
+      <a href="https://github.com/instak1ll/portero/releases">Releases</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/instak1ll/portero/blob/main/LICENSE">MIT licence</a>
+    </nav>
+    <small>© 2026 Artem. Portero is an open-source port monitor for Windows.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

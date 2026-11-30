@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy — Portero</title>
+  <meta name="description" content="Portero privacy policy: no account, no analytics, no telemetry." />
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .legal { max-width: 760px; padding: 64px 0; }
+    .legal h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 18px; }
+    .legal h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+    .legal p, .legal li { color: var(--muted); font-size: 14px; }
+    .legal ul { padding-left: 20px; }
+    .legal .back { display: inline-block; margin-bottom: 28px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img src="assets/icon.png" alt="" width="28" height="28" />
+      <span>Portero</span>
+    </a>
+    <div class="nav-actions">
+      <a class="ghost small" href="index.html">Back to the site</a>
+    </div>
+  </header>
+
+  <main class="legal">
+    <a class="back" href="index.html">← Portero</a>
+    <h1>Privacy</h1>
+    <p>Portero is a local desktop app. It does not have an account, analytics or telemetry.</p>
+
+    <h2>What it reads</h2>
+    <ul>
+      <li>The list of ports on this computer, through <code>netstat</code> and <code>tasklist</code>.</li>
+      <li>The name, PID and path of the process behind a port, when you open its detail.</li>
+      <li>Published container ports, through <code>docker ps</code> if Docker is installed.</li>
+    </ul>
+
+    <h2>What it stores</h2>
+    <p>Settings live in <code>%APPDATA%\Portero\settings.json</code> on this computer. They include the theme, language, pinned ports, widget position and window settings. There is also a local <code>app.log</code> for the app's own diagnostics. Nothing is uploaded.</p>
+
+    <h2>What it sends</h2>
+    <p>Nothing. Portero does not contact a server. The installer and the releases are downloaded from GitHub by you, not by the app.</p>
+
+    <h2>Third parties</h2>
+    <p>The app uses Electron, React, Vite and a small native helper compiled with the .NET Framework compiler that ships with Windows. None of them receives your data from Portero.</p>
+
+    <h2>Contact</h2>
+    <p>Open an issue at <a href="https://github.com/instak1ll/portero/issues">github.com/instak1ll/portero/issues</a>.</p>
+    <p><small>Last updated: 29 November 2026.</small></p>
+  </main>
+</body>
+</html>

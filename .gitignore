@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+docs/screenshots/
+*.log
+*.pfx
+*.p12
+
+_datos_prueba*/
+_instalado/
+unpacked-std*.txt
+
+coverage/
+
+_appx_unpacked/
